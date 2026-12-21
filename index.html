@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earnly Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="logo">↗</span> earnly</a>
+    <nav>
+      <button class="nav active">▦ <span>Overview</span></button>
+      <button class="nav">⌁ <span>Analytics</span></button>
+      <button class="nav">⇄ <span>Transactions</span></button>
+      <button class="nav">◇ <span>Wallet</span></button>
+    </nav>
+    <div class="profile">
+      <div class="avatar">JD</div>
+      <div><strong>Jordan Doe</strong><small>jordan@earnly.demo</small></div>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <button class="menu" id="menu" aria-label="Open menu">☰</button>
+      <div><small>THURSDAY, DECEMBER 19</small><h1>Good morning, Jordan</h1></div>
+      <button class="deposit-top" data-action="deposit">＋ Deposit</button>
+    </header>
+
+    <section class="grid">
+      <article class="card balance-card">
+        <div class="card-head"><span>Total balance</span><button id="hideBalance" aria-label="Hide balance">◉</button></div>
+        <div class="balance-row"><strong id="balance">$12,450.80</strong><small>USD</small></div>
+        <div class="growth"><b>↗ 8.4%</b><span>vs. last month</span></div>
+        <div class="actions">
+          <button class="dark" data-action="deposit">↗ Deposit</button>
+          <button class="light" data-action="withdraw">↘ Withdraw</button>
+        </div>
+      </article>
+
+      <article class="card chart-card">
+        <div class="card-head"><div><span>Net earnings</span><small>This month</small></div><button>•••</button></div>
+        <strong class="earnings" id="earnings">$3,240.60</strong>
+        <div class="chart">
+          <div class="grid-line one"></div><div class="grid-line two"></div><div class="grid-line three"></div>
+          <svg viewBox="0 0 600 150" preserveAspectRatio="none" aria-label="Earnings chart">
+            <defs>
+              <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#bddc62" stop-opacity=".45"/>
+                <stop offset="1" stop-color="#bddc62" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="area" d="M0 125 C45 118 60 128 100 105 C145 78 165 102 205 82 C250 60 270 75 310 56 C350 38 380 65 420 43 C465 20 510 39 600 10 L600 150 L0 150Z"/>
+            <path class="line" d="M0 125 C45 118 60 128 100 105 C145 78 165 102 205 82 C250 60 270 75 310 56 C350 38 380 65 420 43 C465 20 510 39 600 10"/>
+          </svg>
+          <div class="chart-labels"><span>Nov 1</span><span>Nov 8</span><span>Nov 15</span><span>Nov 22</span><span>Nov 30</span></div>
+        </div>
+      </article>
+
+      <article class="card stat">
+        <div class="stat-icon lime">⌁</div><span>Today's earnings</span><strong id="today">$184.50</strong>
+        <small class="positive">+12.5% <i>from yesterday</i></small>
+      </article>
+      <article class="card stat">
+        <div class="stat-icon peach">$</div><span>Avg. monthly</span><strong>$2,780.20</strong>
+        <small class="positive">+6.8% <i>trend</i></small>
+      </article>
+
+      <article class="card transactions">
+        <div class="card-head"><div><h2>Recent transactions</h2><span>Your latest wallet activity</span></div><button class="view-all">View all →</button></div>
+        <div id="transactionList"></div>
+      </article>
+
+      <article class="card goals">
+        <div class="card-head"><div><h2>Income goals</h2><span>December progress</span></div><button>•••</button></div>
+        <div class="ring">
+          <svg viewBox="0 0 150 150"><circle class="track" cx="75" cy="75" r="62"/><circle id="ringValue" class="value" cx="75" cy="75" r="62"/></svg>
+          <div><strong id="goalPercent">81%</strong><span>completed</span></div>
+        </div>
+        <div class="goal-foot"><div><span>Target</span><b>$4,000</b></div><div><span>Reached</span><b id="goalReached">$3,240</b></div></div>
+      </article>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+  <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div><small id="modalEyebrow">ADD MONEY</small><h2 id="modalTitle">Make a deposit</h2></div>
+      <button id="closeModal" aria-label="Close modal">×</button>
+    </div>
+    <form id="moneyForm">
+      <label for="amount">Amount</label>
+      <div class="amount"><span>$</span><input id="amount" type="number" min="1" step="0.01" placeholder="0.00" required><b>USD</b></div>
+      <div class="quick">
+        <button type="button" data-amount="100">$100</button>
+        <button type="button" data-amount="500">$500</button>
+        <button type="button" data-amount="1000">$1,000</button>
+      </div>
+      <label for="source">Payment source</label>
+      <select id="source"><option>Demo bank account •••• 4821</option><option>Demo debit card •••• 2048</option></select>
+      <p>Demo only — no real money is moved.</p>
+      <button class="submit" id="submit" type="submit">Confirm deposit</button>
+    </form>
+  </section>
+
+  <div class="toast" id="toast">
+    <span>✓</span><div><b id="toastTitle">Deposit complete</b><small id="toastMessage">Demo balance updated.</small></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
